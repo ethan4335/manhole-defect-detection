@@ -3,6 +3,9 @@
 *
 !/.gitignore
 !/README.md
+!/README.en.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
 !/manhole.py
 !/pyproject.toml
 !/requirements-server.txt
@@ -24,3 +27,4 @@
 !/docs/*.md
 !/reports/
 !/reports/*.md
+!/reports/ap50.svg

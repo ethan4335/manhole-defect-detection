@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490" width="940" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">V4 and V7 per-class AP50 on the same R1 test labels</title>
+  <desc id="desc">Scores are percentages. V7 reached 80 percent for missing and normal covers. The largest gain was for raised covers. The table in evaluation.md gives all values.</desc>
+  <rect width="940" height="490" rx="14" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" fill="#172c41" font-size="15">
+    <text x="24" y="36" font-size="21" font-weight="700">AP50 by class · Test R1</text>
+    <text x="24" y="61" fill="#48607a">2,442 images · Identical annotations for both versions</text>
+    <text x="765" y="60" text-anchor="end" fill="#526782" font-weight="700">V4</text>
+    <text x="847" y="60" text-anchor="end" fill="#00786e" font-weight="700">V7</text>
+    <text x="920" y="60" text-anchor="end" font-size="13">Δ (pp)</text>
+    <path d="M213.0 89V463" stroke="#d9e2ec"/><text x="213.0" y="81" font-size="13" text-anchor="middle">0%</text>
+    <path d="M307.4 89V463" stroke="#d9e2ec"/><text x="307.4" y="81" font-size="13" text-anchor="middle">20%</text>
+    <path d="M401.8 89V463" stroke="#d9e2ec"/><text x="401.8" y="81" font-size="13" text-anchor="middle">40%</text>
+    <path d="M496.2 89V463" stroke="#d9e2ec"/><text x="496.2" y="81" font-size="13" text-anchor="middle">60%</text>
+    <path d="M590.6 89V463" stroke="#d9e2ec"/><text x="590.6" y="81" font-size="13" text-anchor="middle">80%</text>
+    <path d="M685.0 89V463" stroke="#d9e2ec"/><text x="685.0" y="81" font-size="13" text-anchor="middle">100%</text>
+    <text x="24" y="118">0 · Damaged cover</text>
+    <rect x="213" y="102" width="284.71" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="118" text-anchor="end" fill="#667c96" font-weight="600">60.32%</text>
+    <rect x="213" y="115" width="283.91" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="118" text-anchor="end" fill="#008379" font-weight="600">60.15%</text>
+    <text x="920" y="118" text-anchor="end">-0.17</text>
+    <text x="24" y="171">1 · Sunken cover</text>
+    <rect x="213" y="155" width="304.25" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="171" text-anchor="end" fill="#667c96" font-weight="600">64.46%</text>
+    <rect x="213" y="168" width="304.77" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="171" text-anchor="end" fill="#008379" font-weight="600">64.57%</text>
+    <text x="920" y="171" text-anchor="end">+0.11</text>
+    <text x="24" y="224">2 · Raised cover</text>
+    <rect x="213" y="208" width="317.61" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="224" text-anchor="end" fill="#667c96" font-weight="600">67.29%</text>
+    <rect x="213" y="221" width="322.94" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="224" text-anchor="end" fill="#008379" font-weight="600">68.42%</text>
+    <text x="920" y="224" text-anchor="end">+1.13</text>
+    <text x="24" y="277">3 · Missing cover</text>
+    <rect x="213" y="261" width="471.15" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="277" text-anchor="end" fill="#667c96" font-weight="600">99.82%</text>
+    <rect x="213" y="274" width="471.15" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="277" text-anchor="end" fill="#008379" font-weight="600">99.82%</text>
+    <text x="920" y="277" text-anchor="end">+0.00</text>
+    <text x="24" y="330">4 · Displaced cover</text>
+    <rect x="213" y="314" width="372.08" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="330" text-anchor="end" fill="#667c96" font-weight="600">78.83%</text>
+    <rect x="213" y="327" width="372.41" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="330" text-anchor="end" fill="#008379" font-weight="600">78.90%</text>
+    <text x="920" y="330" text-anchor="end">+0.07</text>
+    <text x="24" y="383">5 · Pavement damage</text>
+    <rect x="213" y="367" width="310.06" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="383" text-anchor="end" fill="#667c96" font-weight="600">65.69%</text>
+    <rect x="213" y="380" width="310.86" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="383" text-anchor="end" fill="#008379" font-weight="600">65.86%</text>
+    <text x="920" y="383" text-anchor="end">+0.17</text>
+    <text x="24" y="436">6 · Normal cover</text>
+    <rect x="213" y="420" width="425.65" height="10" rx="2" fill="#667c96"/>
+    <text x="765" y="436" text-anchor="end" fill="#667c96" font-weight="600">90.18%</text>
+    <rect x="213" y="433" width="425.41" height="10" rx="2" fill="#008379"/>
+    <text x="847" y="436" text-anchor="end" fill="#008379" font-weight="600">90.13%</text>
+    <text x="920" y="436" text-anchor="end">-0.05</text>
+    <path d="M590.6 89V459" stroke="#884020" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <text x="24" y="477" font-size="13" fill="#48607a">Δ uses rounded scores. The dashed line marks the 80% target.</text>
+  </g>
+</svg>

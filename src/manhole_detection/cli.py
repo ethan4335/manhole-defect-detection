@@ -17,10 +17,13 @@ def main():
     os.environ.update(
         YOLO_OFFLINE="true", YOLO_AUTOINSTALL="false", WANDB_MODE="disabled"
     )
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(
+        description="Seven-class manhole detection. Bring your own weights and datasets."
+    )
     p.add_argument(
         "--assets",
         type=Path,
+        help="Archive root containing models/ and data/ (default: MANHOLE_ASSETS or sibling manhole-cloud-v7).",
         default=Path(
             os.getenv(
                 "MANHOLE_ASSETS",
@@ -52,7 +55,15 @@ def main():
             )
         if name != "train":
             q.add_argument("--imgsz", type=positive, default=960)
-            q.add_argument("--model", type=Path)
+            q.add_argument(
+                "--model",
+                type=Path,
+                help=(
+                    "Initial YOLO checkpoint or architecture YAML."
+                    if name == "train-detector"
+                    else "Directory containing locked.json and weights, or a standalone seven-class YOLO checkpoint."
+                ),
+            )
         if name == "train":
             q.add_argument("--cache", type=Path)
             q.add_argument(
@@ -67,6 +78,11 @@ def main():
             q.add_argument("--conf", type=float)
     a = p.parse_args()
     a.assets = a.assets.expanduser().resolve()
+    if a.command != "predict" and not (a.assets / "data").is_dir():
+        p.error(
+            f"Dataset not found at {a.assets / 'data'}. Supply --assets PATH before "
+            "the command. For your own images, predict needs only the model files."
+        )
     if a.command == "verify":
         verify_assets(a.assets, a.full)
         return
@@ -75,6 +91,13 @@ def main():
     if getattr(a, "workers", 0) < 0:
         p.error("workers must be non-negative")
     if a.command in ("evaluate", "predict"):
+        model = a.model or a.assets / "models/v7"
+        if not model.is_file() and not (model / "locked.json").is_file():
+            p.error(
+                f"No model found at {model}. This repository does not include weights. "
+                "Use --model with a directory containing locked.json and its weights "
+                "or a seven-class YOLO checkpoint."
+            )
         from .evaluate import run
 
         run(a)

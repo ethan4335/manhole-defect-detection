@@ -1,12 +1,15 @@
 # ruff: noqa: E402
 """Regression tests using synthetic boxes only. No downloaded images or weights required."""
 
+import contextlib
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 os.environ.update(YOLO_OFFLINE="true", YOLO_AUTOINSTALL="false")
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np
 
 from manhole_detection.assets import NAMES, check_file, digest, split
+from manhole_detection.cli import main
 from manhole_detection.fusion import fuse
 from manhole_detection.metrics import compute
 from manhole_detection.model import build, context, groups
@@ -21,6 +25,26 @@ from manhole_detection.training import batches
 
 
 class Release(unittest.TestCase):
+    def test_public_checkout_missing_assets(self):
+        with tempfile.TemporaryDirectory() as d:
+            for args, hint in [
+                (["verify"], "--assets"),
+                (
+                    ["predict", "--source", "example.jpg", "--out", d + "/out"],
+                    "--model",
+                ),
+            ]:
+                with (
+                    self.subTest(args=args),
+                    patch.object(sys, "argv", ["manhole.py", "--assets", d, *args]),
+                    contextlib.redirect_stderr(io.StringIO()) as err,
+                ):
+                    with self.assertRaises(SystemExit) as error:
+                        main()
+                    self.assertEqual(error.exception.code, 2)
+                    self.assertIn(hint, err.getvalue())
+                    self.assertFalse((Path(d) / "out").exists())
+
     def test_test_labels_share_images(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

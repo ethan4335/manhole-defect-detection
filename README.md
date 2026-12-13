@@ -1,10 +1,73 @@
 # Manhole Defect Detection
 
+中文 | [English](README.en.md) · [AGPL-3.0-only](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
 道路井盖七类目标检测。V7 在 YOLO11m 上使用两支 EfficientNet-B0 复核局部区域。主指标为七类等权 COCO mAP50，原始测试集 **74.88%**，复核标注 R1 **75.41%**。详见[评估报告](reports/evaluation.md)、[模型结构](docs/model.md)和[历史实验](docs/experiments.md)。
+
+**仓库提供代码、模型结构和汇总报告。训练数据、逐图标注和模型权重未随代码发布。**
+
+| 目标 | 需要准备的文件 |
+| --- | --- |
+| 阅读代码、运行单元测试 | 克隆仓库并安装依赖即可 |
+| 检测自己的图片 | 完整的 V7 模型目录，或类别顺序相同的独立七类 YOLO 权重 |
+| 复现训练与评估 | 对应的私有数据、分区清单和模型文件 |
+
+## 快速开始
+
+使用 Python 3.12，在仓库根目录运行。以下检查无需图片或权重。
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-cpu.txt
+python manhole.py --help
+python -m unittest discover -s tests -v
+```
+
+### 只做图片推理
+
+将下方路径替换成本机已有的可信文件。V7 目录需同时包含 `locked.json`、`manhole-v3.pt`、`control.pt` 和 `diverse_web.pt`，无需训练集。两个示例任选一个。GPU 环境安装见第 2 节，并将 `--device cpu` 改为 `--device 0`。
+
+```bash
+python manhole.py predict --model /path/to/models/v7 --source /path/to/image.jpg --device cpu --out runs/v7-photo
+python manhole.py predict --model /path/to/best.pt --source /path/to/images --device cpu --out runs/yolo-photos
+```
+
+独立 YOLO 权重必须使用[原有七类中文名称和 ID](docs/experiments.md)。该模式只运行检测器。以下为 `detections.json` 的模拟格式示例，框为原图像素坐标 `[左上角 x, 左上角 y, 宽, 高]`。
+
+```json
+[
+  {
+    "image": "example.jpg",
+    "detections": [
+      {"image_id": 0, "category_id": 2, "label": "井盖凸起", "bbox": [120, 85, 96, 61], "score": 0.87}
+    ]
+  }
+]
+```
+
+### 模型与结果
+
+```mermaid
+flowchart TD
+    I["输入图片"] --> Y["YOLO11m · 三个尺度及水平翻转"]
+    Y --> F["同类框融合与候选分组"]
+    F --> C["裁剪井盖和周边路面"]
+    C --> A["EfficientNet-B0 · control"]
+    C --> B["EfficientNet-B0 · diverse_web"]
+    A --> S["结合局部分类与检测分数"]
+    B --> S
+    F --> S
+    S --> O["输出位置、类别和置信度"]
+```
+
+![V4 和 V7 在相同 R1 测试标注上的分类 AP50 对比](reports/ap50.svg)
+
+两版均用同一批 2,442 张测试图片。80% 参考线表示单类 AP50 目标。各项数值及不确定性分析见[评估报告](reports/evaluation.md)。
 
 ## 1. 准备目录
 
-从私有云盘下载完整的 `manhole-cloud-v7`，与仓库平级。下文在仓库根目录执行。数据目录换位置时设置环境变量 `MANHOLE_ASSETS`，也可以在子命令前指定 `--assets /path/to/manhole-cloud-v7`。
+以下复现实验步骤适用于已获授权且持有完整归档的使用者。将 `manhole-cloud-v7` 解压到与仓库平级的目录。下文在仓库根目录执行。数据目录换位置时设置环境变量 `MANHOLE_ASSETS`，也可以在子命令前指定 `--assets /path/to/manhole-cloud-v7`。
 
 ```text
 工作目录/
@@ -52,7 +115,9 @@ python -m pip install -r requirements-server.txt
 python -m pip check
 ```
 
-CPU 或 Mac 可在 Python 3.12 虚拟环境执行 `python -m pip install -r requirements-cpu.txt` 并在训练、评估或推理命令末尾加 `--device cpu`。已验证 Mac CPU 推理和小规模检测器训练。完整复现使用 GPU。
+CPU 或 Mac 可按快速开始配置环境，并在训练、评估或推理命令末尾加 `--device cpu`。已验证 Mac CPU 推理和小规模检测器训练。完整复现使用 GPU。
+
+仅在完整归档已经就位时运行以下核验。
 
 ```bash
 python manhole.py verify --full
@@ -106,3 +171,9 @@ python manhole.py evaluate --model runs/yolo/detector/weights/best.pt --split va
 ## 6. 代码与数据边界
 
 `manhole.py` 是当前入口。旧的 `scripts/` 和 `run_gpu.sh` 面向历史 GPU bundle，保留用于追溯。它们的目录约定和自动评估流程不适用于本版归档。Git 只收录代码、结构配置、依赖和汇总报告。模型、数据、图片、临时文件、缓存以及逐图输出留在私有目录。
+
+## 7. 开源许可
+
+本项目代码采用 [GNU Affero General Public License 第 3 版](LICENSE)（`AGPL-3.0-only`），按现状提供，不附带担保。再分发时请保留版权与许可声明，并遵守相应的源代码提供义务。若修改后通过网络提供交互服务，请按协议第 13 条向远程用户提供获取对应源码的方式。
+
+第三方组件和外部数据保留各自的许可条款。请查阅[第三方声明](THIRD_PARTY_NOTICES.md)及 [Ultralytics 授权说明](https://www.ultralytics.com/license)，并在分发权重或数据前核对相应权利。
