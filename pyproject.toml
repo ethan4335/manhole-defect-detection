@@ -4,11 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "manhole-detection"
-version = "0.1.0"
+version = "0.7.0"
 description = "Road manhole detection and seven-class defect recognition"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
-dependencies = []
+dependencies = [
+  "torch>=2.3", "torchvision>=0.18", "numpy>=1.26", "opencv-python>=4.8",
+  "ultralytics==8.4.234", "pycocotools==2.0.11", "PyYAML>=6", "pillow>=10",
+]
+
+[project.scripts]
+manhole = "manhole_detection.cli:main"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

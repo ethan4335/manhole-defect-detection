@@ -1,4 +1,11 @@
-# Use a CUDA-enabled PyTorch + torchvision environment provided by the GPU server.
-# Install these training/COCO evaluation dependencies into that environment.
+# For a GPU image that already provides torch==2.3.0+cu121 and torchvision==0.18.0+cu121.
 ultralytics==8.4.234
+ultralytics-thop==2.2.5
+ultralytics-platform==0.2.5
 pycocotools==2.0.11
+numpy==1.26.4
+opencv-python==4.11.0.86
+pillow==10.3.0
+matplotlib==3.9.0
+polars==2.2.0
+PyYAML==6.0.1

@@ -1,0 +1,9 @@
+# Local CPU or Apple Silicon checks. Use Python 3.12.
+torch>=2.3
+torchvision>=0.18
+ultralytics==8.4.234
+pycocotools==2.0.11
+numpy>=1.26
+opencv-python>=4.8
+pillow>=10
+PyYAML>=6

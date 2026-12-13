@@ -1,3 +1,3 @@
-"""Road manhole detection and defect recognition project scaffold."""
+"""Seven-class inspection of manhole covers and surrounding pavement."""
 
-__version__ = "0.1.0"
+__version__ = "0.7.0"

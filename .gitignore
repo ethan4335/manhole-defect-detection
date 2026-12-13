@@ -1,28 +1,26 @@
-# Deny all new files unless reviewed and listed below
+# Only reviewed code, environment files and aggregate reports belong in Git.
+# Datasets, weights, .env files, caches, checkpoints and generated runs stay private.
 *
 !/.gitignore
-!/docs/
-!/scripts/
-!/src/
-!/src/manhole_detection/
 !/README.md
-!/docs/experiments.md
+!/manhole.py
 !/pyproject.toml
 !/requirements-server.txt
 !/requirements-smoke.txt
+!/requirements-gpu.txt
+!/requirements-cpu.txt
 !/run_gpu.sh
-!/scripts/audit_v2.py
-!/scripts/evaluate_pilot.py
-!/scripts/evaluate_server.py
-!/scripts/evaluate_smoke.py
-!/scripts/prepare_full_baseline.py
-!/scripts/prepare_v2.py
-!/scripts/run_full_baseline.sh
-!/scripts/run_smoke_baseline.sh
-!/scripts/scan_v2.py
-!/scripts/smoke_train.py
-!/scripts/train_balanced_pilot.py
-!/scripts/train_full_baseline.py
-!/scripts/train_manhole_11m.py
-!/scripts/train_v2.py
-!/src/manhole_detection/__init__.py
+!/configs/
+!/configs/yolo11m-manhole.yaml
+!/src/
+!/src/manhole_detection/
+!/src/manhole_detection/*.py
+!/tests/
+!/tests/test_*.py
+!/scripts/
+!/scripts/*.py
+!/scripts/*.sh
+!/docs/
+!/docs/*.md
+!/reports/
+!/reports/*.md
