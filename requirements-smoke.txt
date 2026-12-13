@@ -1,0 +1,5 @@
+# Preliminary environment; lock actual versions after successful installation.
+torch
+torchvision
+ultralytics
+pycocotools
